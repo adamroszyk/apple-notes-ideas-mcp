@@ -11,7 +11,9 @@
     "dist",
     "macos",
     "docs",
+    "seed",
     "scripts/build-macos-app.mjs",
+    "scripts/seed-project.mjs",
     "README.md",
     "SETUP.md",
     "PROMPTS.md",
@@ -23,6 +25,7 @@
   "scripts": {
     "build": "tsc && node scripts/copy-jxa.mjs",
     "build:macos-app": "node scripts/build-macos-app.mjs",
+    "seed": "node scripts/seed-project.mjs",
     "prepare": "npm run build",
     "start": "node dist/index.js",
     "setup": "node dist/index.js setup",

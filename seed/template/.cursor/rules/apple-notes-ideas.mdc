@@ -1,0 +1,43 @@
+---
+description: Use Apple Notes Ideas MCP tools for this project. Notes live in the "Apple Notes" root folder in Apple Notes.app.
+globs:
+alwaysApply: true
+---
+
+# Apple Notes Ideas (MCP)
+
+This project is seeded for **Apple Notes Ideas MCP**. Use MCP tools instead of guessing about Notes content.
+
+## Workspace layout in Apple Notes
+
+```
+Apple Notes/
+├── {Idea Name}/           ← one folder per idea/project
+│   ├── NextSteps.md/      ← orchestrator plan
+│   └── Loops/             ← iteration loops
+```
+
+Each note = its own subfolder (subfolder name = note title).
+
+## Before working with Notes
+
+1. Call `get_setup_status` — if incomplete, tell the user to run setup (`apple-notes-ideas-mcp setup --gui`).
+2. Call `get_workspace_info` when the user is new to this workflow.
+
+## Common tasks
+
+| User intent | Tool(s) |
+|-------------|---------|
+| List projects | `list_ideas` |
+| New project | `create_idea` → `generate_next_steps` |
+| Read plan | `get_note` (note: `NextSteps.md`) |
+| Search | `search_notes` |
+| Recent work (future) | `list_recent_notes` with `days: 7` when available |
+
+## Rules
+
+- Ask clarifying questions before treating `NextSteps.md` as final.
+- Prefer reading notes via MCP over assuming content.
+- All data stays local on macOS — no cloud API.
+
+See `SEED.md` in this project.

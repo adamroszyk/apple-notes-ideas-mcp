@@ -6,6 +6,8 @@ Runs 100% locally on macOS. No API keys. No cloud.
 
 📖 **[Install & use guide (GitHub Pages)](https://adam.github.io/apple-notes-ideas-mcp/)** — step-by-step with screenshots and diagrams.
 
+🌱 **Seed a fresh project:** `npm run seed -- ~/Projects/my-new-project` — see **[seed/SEED.md](seed/SEED.md)** (single file).
+
 ## What you get
 
 ```

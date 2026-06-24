@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "apple-notes-ideas": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["__MCP_SERVER_ENTRY__"],
+      "env": {
+        "APPLE_NOTES_IDEAS_ROOT": "__MCP_PACKAGE_ROOT__"
+      }
+    }
+  }
+}
