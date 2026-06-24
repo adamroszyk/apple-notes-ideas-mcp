@@ -21,6 +21,8 @@ import {
   updateNote,
 } from "../notes/client.js";
 import { SERVER_INSTRUCTIONS } from "../templates.js";
+import { isSetupComplete, loadSetupState, getFirstSessionPrompt } from "../setup/index.js";
+import { CURSOR_MCP_GLOBAL, APP_SUPPORT_DIR } from "../setup/paths.js";
 
 function textResult(data: unknown) {
   return {
@@ -45,6 +47,34 @@ async function handle<T>(fn: () => Promise<T>) {
 }
 
 export function registerTools(server: McpServer): void {
+  server.tool(
+    "get_setup_status",
+    "Check whether local setup is complete (Cursor MCP config, Notes permissions, root folder). Use when user seems new or tools fail.",
+    {},
+    async () =>
+      handle(async () => {
+        const state = loadSetupState();
+        const complete = isSetupComplete(state);
+        return {
+          setupComplete: complete,
+          steps: state.steps,
+          config: state.config,
+          cursorMcpPath: state.config.cursorMcpPath ?? CURSOR_MCP_GLOBAL,
+          appSupportDir: APP_SUPPORT_DIR,
+          setupCommands: {
+            terminal: "apple-notes-ideas-mcp setup",
+            gui: "apple-notes-ideas-mcp setup --gui",
+            macApp: "Open Apple Notes Ideas.app from /Applications",
+          },
+          ifIncomplete:
+            "Ask the user to run the setup wizard (macOS app or `apple-notes-ideas-mcp setup --gui`), restart Cursor, then enable MCP server apple-notes-ideas.",
+          firstSessionPrompt: complete
+            ? getFirstSessionPrompt(state.config.firstIdeaName)
+            : undefined,
+        };
+      }),
+  );
+
   server.tool(
     "get_workspace_info",
     "Explain the Apple Notes ideas workspace structure, agent roles (orchestrator + loop designer), and recommended workflow. Call this first for new users.",

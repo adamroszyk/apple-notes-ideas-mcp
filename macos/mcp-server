@@ -1,0 +1,31 @@
+#!/bin/bash
+set -euo pipefail
+
+DIR="$(cd "$(dirname "$0")" && pwd)"
+ROOT="$(cd "$DIR/../.." && pwd)"
+SERVER="$ROOT/Contents/Resources/server"
+CLI="$SERVER/index.js"
+
+export APPLE_NOTES_APP_BUNDLE=1
+export APPLE_NOTES_IDEAS_ROOT="$SERVER"
+export APPLE_NOTES_MCP_ENTRY="$CLI"
+
+find_node() {
+  for candidate in \
+    "/opt/homebrew/bin/node" \
+    "/usr/local/bin/node" \
+    "/usr/bin/node"; do
+    if [[ -x "$candidate" ]]; then
+      echo "$candidate"
+      return 0
+    fi
+  done
+  return 1
+}
+
+NODE="$(find_node)" || {
+  echo "Node.js 18+ required" >&2
+  exit 1
+}
+
+exec "$NODE" "$CLI" serve

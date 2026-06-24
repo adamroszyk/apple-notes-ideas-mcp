@@ -1,5 +1,8 @@
 # Cursor prompts
 
+Run setup first: `apple-notes-ideas-mcp setup --gui` or open **Apple Notes Ideas.app**.  
+See [SETUP.md](SETUP.md) for the full install guide.
+
 Copy-paste these into Cursor after enabling the MCP server.
 
 ## First session — setup workspace

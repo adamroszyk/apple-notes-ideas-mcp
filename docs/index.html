@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Install Apple Notes Ideas for Cursor — guided macOS setup, MCP configuration, and AI orchestrator workflows for your Notes.">
+  <title>Apple Notes Ideas — Install &amp; Use with Cursor</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <nav class="site-nav">
+    <div class="site-nav-inner">
+      <a class="logo" href="#top">
+        <span class="logo-icon">📝</span>
+        Apple Notes Ideas
+      </a>
+      <ul class="nav-links">
+        <li><a href="#install">Install</a></li>
+        <li><a href="#setup">Setup wizard</a></li>
+        <li><a href="#cursor">Use in Cursor</a></li>
+        <li><a href="#workflow">Workflow</a></li>
+        <li><a href="#troubleshooting">Help</a></li>
+      </ul>
+      <a class="btn btn-primary" href="https://github.com/adam/apple-notes-ideas-mcp">GitHub</a>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div>
+      <span class="hero-badge">macOS · Cursor · MCP · Local only</span>
+      <h1>Use Apple Notes inside Cursor</h1>
+      <p class="hero-lead">
+        Connect your ideas in Apple Notes to Cursor's AI. Structured folders,
+        orchestrator plans (<code>NextSteps.md</code>), and agent loops — with a
+        guided setup app that configures everything for you.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#install">Install the app</a>
+        <a class="btn btn-secondary" href="#cursor">Use in Cursor</a>
+      </div>
+      <ul style="margin-top: 1.5rem; color: var(--muted); font-size: 0.95rem;">
+        <li>No API keys — runs 100% on your Mac</li>
+        <li>Works with iCloud-synced Notes</li>
+        <li>Auto-configures <code>~/.cursor/mcp.json</code></li>
+      </ul>
+    </div>
+    <div>
+      <img class="hero-img" src="assets/hero.png" alt="Apple Notes connected to Cursor IDE" width="640" height="360">
+    </div>
+  </header>
+
+  <!-- Requirements -->
+  <section id="requirements">
+    <div class="section-inner">
+      <p class="section-label">Before you start</p>
+      <h2>Requirements</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h4>🖥 macOS 13+</h4>
+          <p>Apple Notes and Automation permissions are macOS-only.</p>
+        </div>
+        <div class="card">
+          <h4>📓 Apple Notes</h4>
+          <p>iCloud or “On My Mac” account with Notes.app installed.</p>
+        </div>
+        <div class="card">
+          <h4>⚡ Node.js 18+</h4>
+          <p>Required for the MCP server. The setup app checks this for you.</p>
+        </div>
+        <div class="card">
+          <h4>⌨️ Cursor</h4>
+          <p>Any recent Cursor build with MCP support (Settings → MCP).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Install -->
+  <section id="install">
+    <div class="section-inner">
+      <p class="section-label">Step-by-step</p>
+      <h2>Install the macOS app</h2>
+      <p>
+        The easiest path for end users is the <strong>Apple Notes Ideas.app</strong>
+        — a double-click setup guide that configures Cursor and Apple Notes automatically.
+      </p>
+
+      <h3>Option A — Download the app (recommended)</h3>
+      <ol>
+        <li>Download <strong>Apple Notes Ideas.app</strong> from the <a href="https://github.com/adam/apple-notes-ideas-mcp/releases">GitHub Releases</a> page.</li>
+        <li>Drag the app to <strong>Applications</strong>.</li>
+        <li>Double-click to launch the setup guide.</li>
+        <li>Follow the on-screen steps (see <a href="#setup">Setup wizard</a> below).</li>
+      </ol>
+
+      <h3>Option B — Build from source</h3>
+      <pre><code>git clone https://github.com/adam/apple-notes-ideas-mcp.git
+cd apple-notes-ideas-mcp
+npm install
+npm run build:macos-app
+cp -R "build/Apple Notes Ideas.app" /Applications/
+open "/Applications/Apple Notes Ideas.app"</code></pre>
+
+      <h3>Option C — npm (developers)</h3>
+      <pre><code>npx apple-notes-ideas-mcp setup --gui   # native macOS dialogs
+npx apple-notes-ideas-mcp setup           # terminal wizard</code></pre>
+
+      <div class="callout">
+        <strong>What gets installed?</strong>
+        The app bundles the MCP server and a launcher Cursor calls at
+        <code>/Applications/Apple Notes Ideas.app/Contents/MacOS/mcp-server</code>.
+        Setup writes your Cursor config automatically — no manual JSON editing.
+      </div>
+    </div>
+  </section>
+
+  <!-- Setup wizard -->
+  <section id="setup">
+    <div class="section-inner">
+      <p class="section-label">Guided onboarding</p>
+      <h2>Setup wizard walkthrough</h2>
+      <p>
+        When you open the app (or run <code>setup --gui</code>), a native macOS
+        guide walks you through every step. Here is exactly what to expect:
+      </p>
+
+      <ol class="steps">
+        <li class="step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <h3>Welcome screen</h3>
+            <p>Click <strong>Continue</strong> to start. The wizard explains that it will:</p>
+            <ul>
+              <li>Verify Node.js and Cursor</li>
+              <li>Connect to Apple Notes</li>
+              <li>Configure Cursor MCP automatically</li>
+              <li>Create your <strong>Apple Notes</strong> workspace folder</li>
+            </ul>
+            <img class="step-img" src="assets/setup-wizard.png" alt="macOS setup wizard welcome dialog" loading="lazy">
+            <p class="caption">Illustrative mockup of the setup welcome dialog.</p>
+          </div>
+        </li>
+
+        <li class="step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <h3>Grant Apple Notes permission</h3>
+            <p>macOS shows an <strong>Automation</strong> prompt. Click OK and allow this app (or Cursor) to control <strong>Notes</strong>.</p>
+            <ul>
+              <li>If you miss the prompt: <strong>System Settings → Privacy &amp; Security → Automation</strong></li>
+              <li>Enable <strong>Notes</strong> for <strong>Apple Notes Ideas</strong> or <strong>Cursor</strong></li>
+              <li>Click <strong>Retry</strong> in the setup wizard</li>
+            </ul>
+            <img class="step-img" src="assets/automation-permission.png" alt="macOS Automation settings for Notes permission" loading="lazy">
+            <p class="caption">Illustrative mockup of Automation permissions in System Settings.</p>
+          </div>
+        </li>
+
+        <li class="step">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <h3>Cursor MCP auto-configuration</h3>
+            <p>The wizard merges an entry into <code>~/.cursor/mcp.json</code>:</p>
+            <pre><code>{
+  "mcpServers": {
+    "apple-notes-ideas": {
+      "type": "stdio",
+      "command": "/Applications/Apple Notes Ideas.app/Contents/MacOS/mcp-server",
+      "args": []
+    }
+  }
+}</code></pre>
+            <p>It also creates the <strong>Apple Notes</strong> root folder in Notes.app.</p>
+          </div>
+        </li>
+
+        <li class="step">
+          <div class="step-num">4</div>
+          <div class="step-content">
+            <h3>First idea (optional)</h3>
+            <p>Name your first project folder — or skip and create ideas later in Cursor.</p>
+          </div>
+        </li>
+
+        <li class="step">
+          <div class="step-num">5</div>
+          <div class="step-content">
+            <h3>Setup complete</h3>
+            <p>The wizard saves a first-session prompt to:</p>
+            <pre><code>~/Library/Application Support/Apple Notes Ideas/first-session-prompt.txt</code></pre>
+            <p>Click <strong>Open Cursor</strong> to launch Cursor and continue below.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Folder structure -->
+  <section id="structure">
+    <div class="section-inner">
+      <p class="section-label">How notes are organized</p>
+      <h2>Folder structure in Apple Notes</h2>
+      <p>Every idea gets its own folder. Each note lives in its own subfolder:</p>
+      <pre><code>Apple Notes/                          ← root folder
+├── My Startup Idea/                  ← one subfolder per idea
+│   ├── NextSteps.md/                 ← orchestrator plan
+│   │   └── NextSteps.md
+│   ├── Research/
+│   │   └── Research
+│   └── Loops/                        ← loop agent workspace
+│       └── weekly-validation/
+│           ├── Loop Definition.md/
+│           └── Loop Run 2025-06-24/</code></pre>
+      <div class="diagram-wrap">
+        <img src="assets/folder-structure.png" alt="Diagram of Apple Notes folder hierarchy" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <!-- Use in Cursor -->
+  <section id="cursor">
+    <div class="section-inner">
+      <p class="section-label">After setup</p>
+      <h2>Use in Cursor</h2>
+
+      <h3>1. Restart Cursor and enable MCP</h3>
+      <ol>
+        <li>Quit Cursor completely (Cmd+Q) and reopen it.</li>
+        <li>Open <strong>Cursor Settings → MCP</strong> (or Tools &amp; MCP).</li>
+        <li>Find <strong>apple-notes-ideas</strong> and ensure it is <strong>enabled</strong> (green toggle).</li>
+        <li>If it shows an error, re-run the setup app and restart Cursor again.</li>
+      </ol>
+      <img class="step-img" src="assets/cursor-mcp-settings.png" alt="Cursor MCP settings with apple-notes-ideas enabled" loading="lazy">
+      <p class="caption">Illustrative mockup of Cursor MCP settings.</p>
+
+      <h3>2. Paste the first-session prompt</h3>
+      <p>Open the saved prompt file or copy this into a new Cursor chat:</p>
+      <pre><code>You have the Apple Notes Ideas MCP connected.
+
+1. Call get_workspace_info and explain the folder structure to me.
+2. Call setup_root_folder to create the "Apple Notes" root.
+3. Ask me what idea I want to capture, then create_idea with that name.
+4. Call generate_next_steps with a vision sketch based on our conversation.
+5. Read NextSteps.md back to me and ask every open clarifying question one at a time.
+6. Update the plan as I answer until status can move from Draft to Ready.
+7. When I say "create a loop", use create_loop and explain manual vs scheduled runs.</code></pre>
+
+      <h3>3. Verify connection</h3>
+      <p>Ask Cursor in chat:</p>
+      <pre><code>Call get_setup_status and confirm everything is configured.</code></pre>
+
+      <h3>4. Start working with your ideas</h3>
+      <img class="step-img" src="assets/cursor-chat-usage.png" alt="Cursor chat using Apple Notes MCP tools" loading="lazy">
+      <p class="caption">Illustrative mockup of Cursor calling MCP tools for your Notes workspace.</p>
+
+      <p>Cursor can now:</p>
+      <ul>
+        <li><strong>List and search</strong> your ideas in Apple Notes</li>
+        <li><strong>Create ideas and notes</strong> with structured folders</li>
+        <li><strong>Generate NextSteps.md</strong> — an orchestrator plan with clarifying questions</li>
+        <li><strong>Run loops</strong> — iterative exploration cycles (manual or scheduled)</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Workflow / agents -->
+  <section id="workflow">
+    <div class="section-inner">
+      <p class="section-label">AI agents</p>
+      <h2>How the orchestrator &amp; loop agents work</h2>
+
+      <div class="diagram-wrap">
+        <img src="assets/agent-workflow.png" alt="Orchestrator and Loop agent workflow diagram" loading="lazy">
+      </div>
+
+      <div class="flow-diagram" aria-label="Setup and usage flow diagram">
+        <div class="flow-row">
+          <div class="flow-box accent">Install app</div>
+          <span class="flow-arrow">↓</span>
+        </div>
+        <div class="flow-row">
+          <div class="flow-box">Setup wizard</div>
+          <span>→</span>
+          <div class="flow-box">Notes permission</div>
+          <span>→</span>
+          <div class="flow-box">Cursor MCP config</div>
+        </div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-row">
+          <div class="flow-box blue">Restart Cursor</div>
+          <span>→</span>
+          <div class="flow-box blue">Enable MCP server</div>
+          <span>→</span>
+          <div class="flow-box blue">Paste first prompt</div>
+        </div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-row">
+          <div class="flow-box accent">Orchestrator agent</div>
+          <span>+</span>
+          <div class="flow-box accent">Loop agent</div>
+        </div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-box">Ideas live in Apple Notes</div>
+      </div>
+
+      <div class="grid-2" style="margin-top: 2rem;">
+        <div class="card">
+          <h4>🎯 Orchestrator agent</h4>
+          <ul>
+            <li>Reads <code>NextSteps.md</code> for each idea</li>
+            <li>Asks clarifying questions before building</li>
+            <li>Updates the plan as you answer</li>
+            <li>Breaks work into concrete tasks when Ready</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>🔄 Loop agent</h4>
+          <ul>
+            <li>Creates loops under <code>Loops/</code></li>
+            <li>Runs manually via <code>run_loop</code></li>
+            <li>Registers scheduled runs via <code>schedule_loop</code></li>
+            <li>Logs findings in dated Loop Run notes</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>MCP tools available in Cursor</h3>
+      <table>
+        <thead>
+          <tr><th>Tool</th><th>What it does</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>get_workspace_info</code></td><td>Explain folder structure &amp; agent roles</td></tr>
+          <tr><td><code>get_setup_status</code></td><td>Check if local setup is complete</td></tr>
+          <tr><td><code>setup_root_folder</code></td><td>Create <strong>Apple Notes</strong> root</td></tr>
+          <tr><td><code>create_idea</code></td><td>New idea subfolder</td></tr>
+          <tr><td><code>generate_next_steps</code></td><td>AI orchestrator plan with open questions</td></tr>
+          <tr><td><code>create_loop</code> / <code>run_loop</code></td><td>Design and execute iteration loops</td></tr>
+          <tr><td><code>get_note</code> / <code>update_note</code></td><td>Read and write note content</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Troubleshooting -->
+  <section id="troubleshooting">
+    <div class="section-inner">
+      <p class="section-label">Help</p>
+      <h2>Troubleshooting</h2>
+
+      <h3>“Automation permission denied”</h3>
+      <div class="callout callout-warning">
+        <strong>Fix</strong>
+        System Settings → Privacy &amp; Security → Automation → enable <strong>Notes</strong>
+        for Cursor or Apple Notes Ideas. Re-run setup.
+      </div>
+
+      <h3>MCP server not showing in Cursor</h3>
+      <ul>
+        <li>Confirm <code>~/.cursor/mcp.json</code> contains <code>apple-notes-ideas</code></li>
+        <li>Restart Cursor completely (Cmd+Q)</li>
+        <li>Re-run: <code>apple-notes-ideas-mcp setup --force --gui</code></li>
+      </ul>
+
+      <h3>Node.js not found</h3>
+      <ul>
+        <li>Install from <a href="https://nodejs.org">nodejs.org</a> or <code>brew install node</code></li>
+        <li>Re-open the setup app</li>
+      </ul>
+
+      <h3>Re-run setup anytime</h3>
+      <pre><code>open "/Applications/Apple Notes Ideas.app"
+# or
+npx apple-notes-ideas-mcp setup --gui --force</code></pre>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="download">
+    <div class="section-inner" style="text-align: center;">
+      <h2>Ready to connect Notes and Cursor?</h2>
+      <p style="color: var(--muted); max-width: 540px; margin: 0 auto 1.5rem;">
+        Download the app, run the 2-minute setup guide, and start capturing ideas with AI orchestration.
+      </p>
+      <div class="hero-actions" style="justify-content: center;">
+        <a class="btn btn-primary" href="https://github.com/adam/apple-notes-ideas-mcp/releases">Download app</a>
+        <a class="btn btn-secondary" href="https://github.com/adam/apple-notes-ideas-mcp">View on GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <p><strong>Apple Notes Ideas MCP</strong> — MIT License</p>
+    <p>
+      <a href="https://github.com/adam/apple-notes-ideas-mcp">GitHub</a> ·
+      <a href="https://github.com/adam/apple-notes-ideas-mcp/blob/main/README.md">README</a> ·
+      <a href="https://github.com/adam/apple-notes-ideas-mcp/blob/main/SETUP.md">Setup guide</a>
+    </p>
+    <p style="margin-top: 1rem; font-size: 0.8rem;">Runs locally on macOS. No cloud. No API keys.</p>
+  </footer>
+
+</body>
+</html>

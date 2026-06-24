@@ -1,0 +1,36 @@
+#!/bin/bash
+set -euo pipefail
+
+DIR="$(cd "$(dirname "$0")" && pwd)"
+ROOT="$(cd "$DIR/../.." && pwd)"
+RES="$ROOT/Contents/Resources"
+SERVER="$RES/server"
+CLI="$SERVER/cli.js"
+
+export APPLE_NOTES_APP_BUNDLE=1
+export APPLE_NOTES_IDEAS_ROOT="$SERVER"
+export APPLE_NOTES_MCP_ENTRY="$SERVER/index.js"
+export APPLE_NOTES_MCP_LAUNCHER="$DIR/mcp-server"
+export APPLE_NOTES_APP_LAUNCHER="$DIR/mcp-server"
+export APPLE_NOTES_APP_PATH="$ROOT"
+
+find_node() {
+  for candidate in \
+    "/opt/homebrew/bin/node" \
+    "/usr/local/bin/node" \
+    "/usr/bin/node"; do
+    if [[ -x "$candidate" ]]; then
+      echo "$candidate"
+      return 0
+    fi
+  done
+  return 1
+}
+
+NODE="$(find_node)" || {
+  osascript -e 'display dialog "Node.js 18+ is required.\n\nInstall from nodejs.org or run: brew install node" buttons {"OK"} default button "OK" with title "Apple Notes Ideas"'
+  open "https://nodejs.org"
+  exit 1
+}
+
+exec "$NODE" "$CLI" app

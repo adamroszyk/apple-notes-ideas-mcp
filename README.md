@@ -4,6 +4,8 @@ MCP server that connects **Apple Notes** to **Cursor** (and any MCP client) with
 
 Runs 100% locally on macOS. No API keys. No cloud.
 
+📖 **[Install & use guide (GitHub Pages)](https://adam.github.io/apple-notes-ideas-mcp/)** — step-by-step with screenshots and diagrams.
+
 ## What you get
 
 ```
@@ -39,9 +41,37 @@ Apple Notes/                          ← root folder
 
 ---
 
+## Quick start (macOS app — easiest)
+
+For end users distributing the `.app`:
+
+```bash
+npm run build:macos-app
+cp -R "build/Apple Notes Ideas.app" /Applications/
+open "/Applications/Apple Notes Ideas.app"
+```
+
+The app walks you through setup with native dialogs:
+
+1. Notes Automation permission  
+2. Auto-configure `~/.cursor/mcp.json`  
+3. Create the **Apple Notes** workspace folder  
+4. Save a first-session Cursor prompt  
+
+Full details: **[SETUP.md](SETUP.md)**
+
+---
+
 ## Install in Cursor
 
-### Option A — From GitHub (recommended after publish)
+### Option A — Setup wizard (no manual JSON)
+
+```bash
+npx apple-notes-ideas-mcp setup          # terminal
+npx apple-notes-ideas-mcp setup --gui    # native macOS dialogs
+```
+
+### Option B — From npm (manual)
 
 Add to **`~/.cursor/mcp.json`** (global) or **`.cursor/mcp.json`** (project):
 
@@ -57,7 +87,7 @@ Add to **`~/.cursor/mcp.json`** (global) or **`.cursor/mcp.json`** (project):
 }
 ```
 
-### Option B — Local development (this repo)
+### Option C — Local development (this repo)
 
 ```bash
 git clone https://github.com/YOUR_USERNAME/apple-notes-ideas-mcp.git
@@ -212,6 +242,14 @@ npm publish --access public
 ```
 
 Update `package.json` `repository.url` with your GitHub username.
+
+### Enable GitHub Pages
+
+1. Push to GitHub (repo name: `apple-notes-ideas-mcp`)
+2. **Settings → Pages → Build and deployment → GitHub Actions** (workflow included)
+3. Site URL: `https://YOUR_USERNAME.github.io/apple-notes-ideas-mcp/`
+
+The docs site lives in `/docs` with install steps, Cursor usage, generated screenshots, and workflow diagrams.
 
 ---
 
