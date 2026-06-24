@@ -45,7 +45,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/adam/apple-notes-ideas-mcp.git"
+    "url": "https://github.com/adamroszyk/apple-notes-ideas-mcp.git"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.29.0",

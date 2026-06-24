@@ -14,7 +14,7 @@ Connect **Apple Notes** to **Cursor** with a structured ideas workspace, orchest
 **Developers**
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/apple-notes-ideas-mcp.git
+git clone https://github.com/adamroszyk/apple-notes-ideas-mcp.git
 cd apple-notes-ideas-mcp && npm install && npm run setup -- --gui
 ```
 
@@ -28,7 +28,7 @@ Or: `npx apple-notes-ideas-mcp setup --gui` (after npm publish)
 
 ### Docs
 
-https://YOUR_USERNAME.github.io/apple-notes-ideas-mcp/
+https://adamroszyk.github.io/apple-notes-ideas-mcp/
 
 ### What's included
 

@@ -41,7 +41,7 @@ npm run build
 npm run setup -- --gui
 ```
 
-Or double-click **Apple Notes Ideas.app**. Web guide: https://adam.github.io/apple-notes-ideas-mcp/
+Or double-click **Apple Notes Ideas.app**. Web guide: https://adamroszyk.github.io/apple-notes-ideas-mcp/
 
 ---
 
